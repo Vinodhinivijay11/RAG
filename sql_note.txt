@@ -1,0 +1,195 @@
+1.what is DATABASE?
+The medium where we store the data in a systematic and organized manner.
+2)DBMS:DATABASE MANAGEMENT SYSTEM?
+it is a software used to store and manage the database
+3)RDBMS: Relational database management system?
+-it is software where we store the data in the form of TABLES(row and column).
+- SQL used to communicate or interact with RDBMS .
+- RDBMS stores the data in the form of TABLE.
+4)what are the subsets of sql
+DDL,DML,DCL,TCL
+DDL=(create,alter,drop,truncate,rename)
+DML=(insert,update,delete)
+DCL=(grant,revoke)
+TCL=(commit,rollback,savepoint)
+DATA DEFINITION LANGUAGE (DDL)
+1.CREATE (Create a table )
+Syntax;
+Create table table_name(emp_id int,name varchar(255),age int,salary float,dob date);
+2.ALTER (Add additional column)
+Syntax;
+Alter table table_name add mail_id varchar(255);
+3.DROP (delete the whole database and table.)
+Syntax;
+Drop table table_name;
+4.TRUNCATE( it deletes all the records in the table and the structure remains the same)
+Syntax;
+Truncate table table_name;
+5.RENAME(rename a column)
+Syntax;
+Alter table table_name rename column second_name to last_name;
+DATA MANIPULATION LANGUAGE ( DML)
+1.INSERT (insert data into the row of the table)
+Syntax;
+Insert into table_name values(‘101’,’vijay’,’m’,’12-06-1994’,’60000’,’27’);
+2.UPDATE (update or modify the value of the column)
+Syntax;
+Update table_name set first_name=’vijayavel’ where emp_id=’101’
+3.DELETE (delete the particular rows in the table level and the structure remains the same &
+can be rollback)
+Syntax
+Delete from table_name where emp_id=’101’
+4.SELECT (To display all the contents of the table)
+syntax
+Select * from table_name
+DATA CONTROL LANGUAGE(DCL)
+This statement is used to control the flow of data between the users "
+1.GRANT ( this statement is used to give permission to a user)
+Syntax;
+privilege_name on TABLE_name to user;
+2.REVOKE (This statement is used to take back the permission from the user)
+Syntax;
+privilege_name on objectname to user;
+TRANSACTION CONTROL LANGUAGE ( TCL )
+"It is used to control the transactions done on the database ".
+1.COMMIT : "This statement is used to SAVE the transactions into the DB "
+Syntax: COMMIT ;
+2.ROLLBACK
+this statement is used to obtain only the saved data from the DB
+it will bring you to the point where you have committed for the last time
+syntax; ROLLBACK;
+3.SAVEPOINT :
+This statement is used to mark the positions or restoration points . (nothing related to DB ) .
+syntax:
+SAVEPOINT Savepoint_Name ;
+5)Explain primary key
+* unique value which identify entry row
+6)Explain foreign key
+*used to maintain the integrity of the two tales.
+7)What are the constraints of SQL
+1. UNIQUE
+*It is used avoid duplicates values in the column
+2.NOT NULL
+*Used to avoid the null or empty values
+3.CHECK
+*Used to extra validation
+4.DEFAULT
+*It will set a default value in a record if no value is entered
+4.PRIMARY KEY
+*it is used to identify a unique from the table
+*can have only one pk in a table
+*cannot accept duplicates and repeated values
+*cannot have null value
+*it is combination of unique and not null constraints
+5.FOREIGN KEY
+*it is used to establish the connection between two tables
+*Can have null value
+*Can have duplicates
+*can have any number of foreign for a table
+*it is not combination of unique and not null constraints
+8)SCHEMA
+1, physical schema 2. actual schema.
+it is the logical design of the entire database
+9)Difference between union and union all
+UNION
+*removes any duplicate records
+Syntax ; Select * from emp_table union select * from dept_table
+UNION ALL
+*it doesn’t remove duplicate records
+Syntax; Select * from emp_table union all select * from dept_table
+10) explain JOIN?
+Joins basically combine the rows from two are more table ,There are four main types of
+join
+1.INNER JOIN
+Returns records that have matching values in both tables
+Syntax;
+Select * from student inner join department on student.std_id=department.dept_id;
+2.LEFT JOINS
+*Returns all records from the left table and matches records from the right table
+Syntax;
+Select * from student left join department on student.std_id=department.dept_id;
+3.RIGHT JOINS
+Returns all records from the right table and matches records from the left table
+Syntax;
+Select * from student right join department on student.std_id=department.dept_id;
+4.FULL JOINS
+Returns all the records when there is either left or right table
+Syntax;
+Select * from student full join department on student.std_id=department.dept_id;
+11)explain group by,where,having,order by
+1.GROUP
+*Group by is used with aggregate function(min,max,sum,avg,etc)
+Syntax;
+Select city,count(*) from table_name group by city;
+2.WHERE
+*Where used to filter rows in the table or individual rows
+*Can be used with select,update,delete statement
+syntax;
+Select * from table_name where emp_id =’101’
+3.HAVING
+*Having is used to filter group level most into aggregate function
+*Having clauses mostly cannot be used without group by clause.
+*can only be used with select statement
+syntax;
+select count(salary),emp_id from empy group by emp_id having count(salary)<=30000;
+4.ORDER BY
+*order by basically normal shorting of rows
+*Order by clause is used to arrange the records “asc or desc”
+Syntax;
+Select * from table_name order by first_name asc;
+11)Explain alias ?
+Sql alias is used to give a temporary name
+Syntax;
+Select max(salary) as maximum salary from table_name
+12)Explain aggregate function
+An aggregate function performs a calculation one are more values and returns
+A single value
+MAX( ) : it is used to obtain the maximum value present in the column
+MIN ( ) : it is used to obtain the minimum value present in the column
+SUM ( ) : it is used to obtain the summation of values present in the column
+AVG( ) : it is used to obtain the average of values present in thecolumn.
+COUNT( ) : it is used to obtain the number of values present in the column
+13)Difference between DELETE,TRUNCATE,DROP
+DELETE
+*delete the particular rows in the table level and the structure remains the same .
+* delete can be rollback and truncate cannot be rollbacked
+* it Belongs to DML
+TRUNCATE
+*it deletes all the records in the table and the structure remains the same .
+*truncate is more faster then delete
+*Its Belongs to DDL command
+DROP
+*delete the whole database and table.
+*Its Belongs to DDL command
+14)Explain What is View ?
+*it is used to complex query can be simplified
+syntax;
+Create view student_view as
+Select * from student_view
+15)Explain DISTINCT,IN,NOT IN,BETWEEN,LIKE,NOT LIKE?
+1.DISTINCT (It allow us to retrieve unique records of the table)
+Syntax;
+Select distinct first_name from table_name;
+2.IN (it is used to retrieve more than one records of table)
+Syntax;
+Select * from table_name where city in (‘dharampuri’,’salem’);
+3.NOT IN (It is used to retrieve unselected records of table)
+Syntax;
+Select *from table_name where city not in (chennai);
+4.BETWEEN (It is used to retrieve records of table between two ranges)
+Syntax;
+Select * from table_name where salary between ‘30000’ and ‘90000’;
+5.LIKE (like operator is used to retrieve pattern wise information from a table)
+Syntax;
+Select * from table_name where first_name like ‘v%’;
+6.NOT LIKE (display unselected records)
+Syntax;
+Select * from table_name where first_name not like ‘a%’;
+16)How to Backup in SQL?
+BACKUP DATABASE testDB
+TO DISK = 'D:\backups\testDB.bak'
+WITH DIFFERENTIAL;
+17)How to find Second highest salary in emp table?
+Select max(salary) from emp where salary not in(select max (salary) from emp);
+18)char- stand length min length
+varchar - 255 length

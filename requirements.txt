@@ -1,0 +1,9 @@
+langchain
+langchain-community
+langchain-huggingface
+sentence-transformers
+faiss-cpu
+rank-bm25
+openai
+langsmith
+python-dotenv
